@@ -1,0 +1,452 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --border: #d5d9e0;
+  --text: #1f2933;
+  --muted: #5a6573;
+  --primary: #2f5bd3;
+  --primary-hover: #2449ad;
+  --focus: #1d4ed8;
+  --error: #b91c1c;
+  --error-bg: #fdecec;
+  --editable-bg: #fffbe6;
+  --editable-border: #e8cf6a;
+  --done-bg: #dff3e6;
+  --done-text: #1b6b3a;
+  --done-border: #9fd4b1;
+  --pending-bg: #f1f2f4;
+  --pending-text: #4b5563;
+  --radius: 8px;
+  --tap: 44px;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+  display: grid;
+  gap: 24px;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.app-header p {
+  color: var(--muted);
+}
+
+/* Fields */
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS zooming in on focus */
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 8px 10px;
+  border: 1px solid var(--editable-border);
+  border-radius: 6px;
+  background: var(--editable-bg);
+  color: inherit;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Visible focus for every interactive element */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.button {
+  font: inherit;
+  font-weight: 600;
+  min-height: var(--tap);
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: var(--primary-hover);
+}
+
+.button-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.button-secondary:hover {
+  background: var(--pending-bg);
+}
+
+.button-danger {
+  background: var(--error);
+  color: #fff;
+}
+
+.button-danger-outline {
+  background: var(--surface);
+  color: var(--error);
+  border-color: #e6a6a6;
+}
+
+.button-danger-outline:hover {
+  background: var(--error-bg);
+}
+
+/* Form */
+.employee-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.employee-form h2 {
+  grid-column: 1 / -1;
+  font-size: 1.125rem;
+}
+
+.form-actions,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+/* Dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.stat-alert {
+  border-color: #f0b4b4;
+  background: var(--error-bg);
+}
+
+.stat-alert .stat-value {
+  color: var(--error);
+}
+
+/* List and filters */
+.employee-list {
+  display: grid;
+  gap: 16px;
+}
+
+.employee-list h2 {
+  font-size: 1.125rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.filter-search {
+  grid-column: 1 / -1;
+}
+
+.result-count {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Employee card */
+.employee-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.employee-card .employee-form {
+  padding: 0;
+  border: none;
+}
+
+.employee-card-stale {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.stale-note {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--pending-bg);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.employee-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.employee-card-header h3 {
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.employee-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.section-title {
+  font-size: 0.9375rem;
+}
+
+/* Status badges: grey, amber, blue, green; red for overdue */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-not-started {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge-in-progress {
+  background: #fdefc3;
+  color: #7a4f00;
+}
+
+.badge-ready {
+  background: #dbe7ff;
+  color: #1e44a8;
+}
+
+.badge-closed {
+  background: var(--done-bg);
+  color: var(--done-text);
+}
+
+.badge-overdue {
+  background: var(--error);
+  color: #fff;
+}
+
+/* Clearance checklist */
+.clearances {
+  display: grid;
+  gap: 6px;
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.toggle {
+  font: inherit;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: pointer;
+  text-align: left;
+}
+
+.toggle-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.toggle-state {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.toggle-pending {
+  background: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.toggle-done {
+  background: var(--done-bg);
+  color: var(--done-text);
+  border-color: var(--done-border);
+}
+
+/* Final pay */
+.final-pay {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.final-pay-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.final-pay-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+/* Delete confirmation */
+.delete-confirm {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #f0b4b4;
+  border-radius: 6px;
+  background: var(--error-bg);
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  .app {
+    padding: 20px 12px 48px;
+    gap: 20px;
+  }
+
+  .employee-form,
+  .employee-card {
+    padding: 14px;
+  }
+
+  .form-actions .button,
+  .card-actions .button {
+    flex: 1 1 auto;
+  }
+}
