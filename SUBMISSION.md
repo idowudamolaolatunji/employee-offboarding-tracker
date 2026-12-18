@@ -5,7 +5,7 @@
 **Time started:** 22:06  **Time finished:** 22:30
 **Stack used:** React 19 + Vite, plain CSS, localStorage (no backend)
 **Claude / AI tool used:** Claude (Claude Code)
-**App / Repo:** this folder (`test-1-claude-only`)
+**App / Repo:** https://github.com/idowudamolaolatunji/employee-offboarding-tracker
 
 ## 1. How to run
 
